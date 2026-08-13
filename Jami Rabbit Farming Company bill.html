@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جمی ربیٹ فارمنگ کمپنی پاکستان - بلنگ سسٹم</title>
+    <!-- تصویر بنانے کے لیے ضروری لائبریری -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f4f9; margin: 0; padding: 15px; direction: rtl; text-align: right; }
+        h2 { text-align: center; color: #2E7D32; margin-bottom: 5px; }
+        h4 { text-align: center; color: #555; margin-top: 0; }
+        .container { max-width: 600px; margin: auto; background: white; padding: 15px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        .section-title { background: #388E3C; color: white; padding: 5px 10px; border-radius: 5px; margin-top: 15px; font-size: 14px; }
+        .items-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+        .item-btn { background: #4CAF50; color: white; border: none; padding: 10px; font-size: 13px; border-radius: 5px; cursor: pointer; text-align: center; }
+        .item-btn:active { background: #388E3C; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: center; font-size: 13px; }
+        th { background: #f2f2f2; }
+        .total-box { font-size: 16px; font-weight: bold; margin-top: 15px; text-align: left; background: #e8f5e9; padding: 10px; border-radius: 5px; }
+        .action-btns { margin-top: 15px; display: flex; gap: 10px; flex-wrap: wrap; }
+        .action-btns button { flex: 1; min-width: 45%; padding: 10px; border: none; border-radius: 5px; font-size: 14px; cursor: pointer; color: white; }
+        .print-btn { background: #0288D1; }
+        .img-btn { background: #673AB7; }
+        .clear-btn { background: #D32F2F; width: 100% !important; }
+        .footer-info { margin-top: 20px; font-size: 12px; background: #fffde7; padding: 10px; border-radius: 5px; border: 1px solid #ffe082; line-height: 1.6; }
+    </style>
+</head>
+<body>
+
+<div class="container" id="billContent">
+    <h2>جمی ربیٹ فارمنگ کمپنی پاکستان</h2>
+    <h4>آفیشل بلنگ اور پرائس سلیکٹر</h4>
+
+    <div class="section-title">جشن آزادی آفر اور برانچ پیکجز</div>
+    <div class="items-grid" id="rabbitGrid"></div>
+
+    <div class="section-title">🛠️ فارم کا سامان</div>
+    <div class="items-grid" id="itemsGrid"></div>
+
+    <div class="section-title">🚚 دیگر اور ایڈیشنل چارجز</div>
+    <div class="items-grid" id="extraGrid"></div>
+
+    <h3>بل کی تفصیل</h3>
+    <table id="billTable">
+        <thead>
+            <tr>
+                <th>آئٹم</th>
+                <th>قیمت (روپے)</th>
+                <th>تعداد</th>
+                <th>کل</th>
+            </tr>
+        </thead>
+        <tbody id="billBody">
+            <!-- یہاں سلیکٹ شدہ آئٹمز آئیں گے -->
+        </tbody>
+    </table>
+
+    <div class="total-box">
+        مجموعی رقم: <span id="grandTotal">0</span> روپے
+    </div>
+
+    <div class="footer-info">
+        <strong>رابطہ:</strong> WhatsApp: 03002949494<br>
+        <strong>بینک اکاؤنٹ 1 (Personal):</strong> Bank Al Habib | A/C: 5737183000022501 (Asiya Jamshed / Jamshed Khan)<br>
+        <strong>بینک اکاؤنٹ 2 (Business):</strong> Bank Al Habib | A/C: 5737008100023301 (Jami Rabbit Farming Company)<br>
+        <strong>موبائل اکاؤنٹس:</strong> Easypaisa / JazzCash / Raast id: 03002949494 (Jamshed Khan / Asiya Jamshed)
+    </div>
+</div>
+
+<div class="container" style="margin-top: 10px; background: transparent; box-shadow: none; padding: 0;">
+    <div class="action-btns">
+        <button class="print-btn" onclick="window.print()">پرنٹ / PDF</button>
+        <button class="img-btn" onclick="downloadImage()">تصویر (JPG) بنائیں</button>
+        <button class="clear-btn" onclick="clearBill()">بل ختم کریں</button>
+    </div>
+</div>
+
+<script>
+    const rabbits = [
+        { name: "1 بریڈر جوڑا (نیوزیلینڈوائٹ)", price: 110000 },
+        { name: "بریڈر مادہ نیوزیلینڈوائٹ", price: 70000 },
+        { name: "بریڈر نر", price: 10000 },
+        { name: "پٹھوں کا 1 جوڑا", price: 60000 },
+        { name: "پٹھی مادہ", price: 40000 },
+        { name: "پٹھہ نر", price: 5000 },
+        { name: "5 جوڑوں والی برانچ", price: 500000 },
+        { name: "15 جوڑوں والی برانچ", price: 1000000 }
+    ];
+
+    const products = [
+        { name: "جالی والا پنجرہ 2X2 (فی خانہ)", price: 4500 },
+        { name: "پلاسٹک والا پنجرہ 2X2 (فی خانہ)", price: 8000 },
+        { name: "ٹاور کیج 8 خانوں والا (فلور/ٹری سمیت)", price: 80000 },
+        { name: "پیلا فلور (فی سکوائر فٹ)", price: 350 },
+        { name: "فریم", price: 5000 },
+        { name: "برتن", price: 800 },
+        { name: "پیلی نوزل ٹی سپرنگ پائپ وائرنگ", price: 200 },
+        { name: "نوزل کیپ (پیپسی بوتل کیلئے)", price: 500 },
+        { name: "نوزل جام کیپ (بوتل کیلئے)", price: 1000 }
+    ];
+
+    const extras = [
+        { name: "کرایہ سامان (تقریباً)", price: 5000 },
+        { name: "ایڈیشنل چارجز", price: 6500 }
+    ];
+
+    let cart = {};
+
+    function loadGrid(list, elementId, category) {
+        const grid = document.getElementById(elementId);
+        list.forEach((item, index) => {
+            let btn = document.createElement("button");
+            btn.className = "item-btn";
+            btn.innerHTML = `${item.name}<br><b>${item.price} روپے</b>`;
+            btn.onclick = () => addItem(category, index);
+            grid.appendChild(btn);
+        });
+    }
+
+    function addItem(category, index) {
+        let prod;
+        if(category === 'rabbit') prod = rabbits[index];
+        else if(category === 'product') prod = products[index];
+        else if(category === 'extra') prod = extras[index];
+
+        if (cart[prod.name]) {
+            cart[prod.name].qty += 1;
+        } else {
+            cart[prod.name] = { price: prod.price, qty: 1 };
+        }
+        updateBill();
+    }
+
+    function updateBill() {
+        let tbody = document.getElementById("billBody");
+        tbody.innerHTML = "";
+        let grandTotal = 0;
+
+        for (let name in cart) {
+            let item = cart[name];
+            let total = item.price * item.qty;
+            grandTotal += total;
+
+            let row = `<tr>
+                <td>${name}</td>
+                <td>${item.price}</td>
+                <td>${item.qty}</td>
+                <td>${total}</td>
+            </tr>`;
+            tbody.innerHTML += row;
+        }
+
+        document.getElementById("grandTotal").innerText = grandTotal;
+    }
+
+    function clearBill() {
+        cart = {};
+        updateBill();
+    }
+
+    function downloadImage() {
+        let element = document.getElementById("billContent");
+        html2canvas(element).then(canvas => {
+            let link = document.createElement('a');
+            link.download = 'Jami-Rabbit-Bill.jpg';
+            link.href = canvas.toDataURL('image/jpeg');
+            link.click();
+        });
+    }
+
+    loadGrid(rabbits, 'rabbitGrid', 'rabbit');
+    loadGrid(products, 'itemsGrid', 'product');
+    loadGrid(extras, 'extraGrid', 'extra');
+</script>
+
+</body>
+</html>
